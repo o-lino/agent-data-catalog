@@ -1,0 +1,56 @@
+embedding:
+  model: gemini-embedding-001
+  dimensions: 768
+  batch_size: 100
+  normalize: true
+  table_level: true
+  column_level: true
+  column_group_level: true
+
+agent:
+  model: gemini-3.1-flash-lite-preview
+  max_iterations: 10
+  max_token_budget: 128000
+  temperature: 0.0
+
+search:
+  top_k: 5
+  max_top_k: 50
+  hybrid_weights:
+    semantic_table: 0.20
+    semantic_column: 0.15
+    semantic_group: 0.05
+    keyword: 0.10
+    quality: 0.06
+    golden_source: 0.06
+    access_popularity: 0.03
+    filter_match: 0.03
+    validation: 0.08
+    product: 0.06
+    domain: 0.06
+    timeliness: 0.06
+    coverage: 0.06
+  duplication_penalty: 0.05
+  duplication_threshold: 0.95
+  rrf_k: 60
+  rerank_top_n: 50
+
+vector_store:
+  provider: qdrant
+  url: http://localhost:6333
+  collections:
+    tables: catalog_tables
+    columns: catalog_columns
+    column_groups: catalog_col_groups
+    validated_searches: validated_searches
+    products_data: products_data
+  distance: cosine
+
+datamesh:
+  connection_type: sql
+
+enrichment:
+  llm_model: gemini-3.1-flash-lite-preview
+  min_description_length: 50
+  column_group_threshold: 100
+  stale_threshold_days: 90
