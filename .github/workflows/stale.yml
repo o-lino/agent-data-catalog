@@ -1,0 +1,16 @@
+name: "Close stale issues and PRs"
+
+on:
+  schedule:
+    - cron: "30 1 * * *"
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v9
+        with:
+          stale-issue-message: "Esta issue foi marcada como 'stale' (parada) porque não teve atividade recente. Ela será fechada em 7 dias se nenhuma nova atividade ocorrer. Obrigado por sua contribuição!"
+          stale-pr-message: "Este Pull Request foi marcado como 'stale' porque não teve atividade recente. Ele será fechado em 7 dias se nenhuma nova atividade ocorrer."
+          days-before-stale: 60
+          days-before-close: 7
