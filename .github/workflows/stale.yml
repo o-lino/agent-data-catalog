@@ -8,7 +8,7 @@ jobs:
   stale:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/stale@v9
+      - uses: actions/stale@v10
         with:
           stale-issue-message: "Esta issue foi marcada como 'stale' (parada) porque não teve atividade recente. Ela será fechada em 7 dias se nenhuma nova atividade ocorrer. Obrigado por sua contribuição!"
           stale-pr-message: "Este Pull Request foi marcado como 'stale' porque não teve atividade recente. Ele será fechado em 7 dias se nenhuma nova atividade ocorrer."
